@@ -892,6 +892,12 @@ html:not(.js) .fab { display: none; }
 .spine-logo { order: 2; }
 .spine-no { order: 3; }
 .spine-peek { display: none; }
-@media (hover: hover) { .spine:hover { transform: translateZ(18px); } }
-.spine:focus-within { transform: translateZ(18px); }
-.spine.current { transform: translateZ(34px); }
+/* hover slides a record sideways out of its pile: a flat move, so the neighbours are not
+   re-sorted in 3D (that is what made them lag and blur in Safari) */
+@media (hover: hover) { .spine:hover { transform: translateX(10px); } }
+.spine:focus-within { transform: translateX(10px); }
+.spine.current { transform: translateX(18px); }
+.spine { transition: transform .28s cubic-bezier(.2,.8,.2,1); }
+
+/* in a pile only the top record's top edge can be seen: skip the hidden ones */
+.spines .spine:not(:first-child)::before { display: none; }
