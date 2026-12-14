@@ -423,12 +423,17 @@ html:not(.js) .dd { width: auto; height: auto; }
 /* the shelf of vinyl spines: a real 3D wooden bookcase, three compartments.
    Built with CSS 3D (perspective + preserve-3d), so clicking, sorting and search work as before. */
 .shelf-scroll {
-  overflow-x: auto; overflow-y: hidden; padding: 84px 4px 40px; margin: 0 -4px; scrollbar-width: thin;
+  overflow-x: auto; overflow-y: hidden; padding: 84px 4px 70px; margin: 0 -4px; scrollbar-width: thin;
   perspective: 1300px; perspective-origin: 50% -60px;   /* eye a little above the shelf: we see the tops */
 }
 .shelf {
   --depth: 170px; --lip: 22px;
-  --wood: #6b4a3a; --wood-hi: #9a7260; --wood-lo: #3b261d;
+  --wood: #6b4a3a; --wood-hi: #a57b66; --wood-lo: #3b261d;
+  --grain:
+    radial-gradient(ellipse 26px 6px at 18% 40%, rgba(40,22,14,.45), rgba(40,22,14,.15) 45%, transparent 70%),
+    radial-gradient(ellipse 18px 4px at 71% 62%, rgba(40,22,14,.35), transparent 70%),
+    repeating-linear-gradient(90deg, rgba(30,16,10,.10) 0 1px, transparent 1px 6px, rgba(255,230,200,.04) 6px 7px, transparent 7px 13px, rgba(30,16,10,.06) 13px 15px, transparent 15px 29px),
+    repeating-linear-gradient(90deg, transparent 0 37px, rgba(30,16,10,.12) 37px 39px, transparent 39px 83px);
   position: relative; display: flex; gap: 34px; align-items: flex-start; justify-content: center;
   width: max-content; min-width: 100%; padding: 0 22px;
   transform-style: preserve-3d; transform: rotateX(4deg); transform-origin: 50% 248px;
@@ -439,17 +444,15 @@ html:not(.js) .dd { width: auto; height: auto; }
   height: calc(var(--depth) + var(--lip)); transform-origin: top;
   transform: translateZ(var(--lip)) rotateX(-90deg);
   background:
-    linear-gradient(180deg, rgba(255,255,255,.16), transparent 18%, rgba(0,0,0,.45) 100%),
-    repeating-linear-gradient(90deg, rgba(0,0,0,.08) 0 2px, transparent 2px 9px, rgba(255,255,255,.04) 9px 10px, transparent 10px 23px),
-    var(--wood);
+    linear-gradient(180deg, rgba(255,240,220,.22), rgba(255,255,255,.05) 14%, transparent 30%, rgba(0,0,0,.5) 100%),
+    var(--grain), var(--wood);
 }
 .shelf::after {
-  height: 22px; transform: translateZ(var(--lip)); border-radius: 1px;
+  height: 32px; transform: translateZ(var(--lip)); border-radius: 2px 2px 3px 3px;
   background:
-    linear-gradient(180deg, var(--wood-hi) 0 1px, rgba(255,255,255,.1) 1px 3px, transparent 40%, rgba(0,0,0,.35)),
-    repeating-linear-gradient(90deg, rgba(0,0,0,.07) 0 1px, transparent 1px 7px, rgba(255,255,255,.03) 7px 8px, transparent 8px 19px),
-    var(--wood);
-  box-shadow: 0 18px 30px rgba(0,0,0,.5);
+    linear-gradient(180deg, #c49a82 0 1px, rgba(255,235,215,.28) 1px 3px, rgba(255,255,255,.06) 3px 5px, transparent 30%, transparent 78%, rgba(0,0,0,.3) 92%, rgba(0,0,0,.55)),
+    var(--grain), var(--wood);
+  box-shadow: 0 2px 0 rgba(0,0,0,.35), 0 22px 34px rgba(0,0,0,.55), 0 50px 60px -20px rgba(0,0,0,.4);
 }
 .shelf-part { position: relative; display: flex; flex-direction: column; align-items: center; transform-style: preserve-3d; }
 /* back panel of each compartment, with a soft shadow where the records stand */
@@ -457,35 +460,55 @@ html:not(.js) .dd { width: auto; height: auto; }
   content: ""; position: absolute; left: -17px; right: -17px; top: -26px; height: 274px; pointer-events: none;
   transform: translateZ(calc(var(--depth) * -1));
   background:
+    radial-gradient(70% 55% at 50% -8%, rgba(255,214,170,.32), transparent 70%),
     radial-gradient(120% 60% at 50% 100%, rgba(0,0,0,.55), transparent 70%),
-    linear-gradient(180deg, rgba(0,0,0,.5), rgba(0,0,0,.15) 30%, rgba(0,0,0,.35)),
-    repeating-linear-gradient(90deg, rgba(0,0,0,.06) 0 1px, transparent 1px 11px),
-    var(--wood-lo);
+    linear-gradient(180deg, rgba(0,0,0,.35), rgba(0,0,0,.1) 30%, rgba(0,0,0,.35)),
+    repeating-linear-gradient(90deg, rgba(0,0,0,.45) 0 2px, rgba(255,220,190,.06) 2px 3px, transparent 3px 52px),
+    var(--grain), var(--wood-lo);
 }
 /* side walls: one divider at the right of every compartment, and the outer wall on the left */
 .shelf-part::after, .case-end {
   content: ""; position: absolute; top: -26px; height: 296px; width: calc(var(--depth) + var(--lip)); pointer-events: none;
   transform-origin: left; transform: translateZ(var(--lip)) rotateY(90deg);
   background:
-    linear-gradient(90deg, var(--wood-hi) 0 2px, rgba(255,255,255,.08) 2px 10px, transparent 30%, rgba(0,0,0,.55)),
-    repeating-linear-gradient(0deg, rgba(0,0,0,.07) 0 1px, transparent 1px 8px, rgba(255,255,255,.03) 8px 9px, transparent 9px 21px),
+    linear-gradient(90deg, #c49a82 0 2px, rgba(255,235,215,.16) 2px 12px, transparent 32%, rgba(0,0,0,.6)),
+    linear-gradient(180deg, rgba(255,214,170,.18), transparent 30%),
+    repeating-linear-gradient(0deg, rgba(30,16,10,.09) 0 1px, transparent 1px 7px, rgba(255,230,200,.04) 7px 8px, transparent 8px 19px, rgba(30,16,10,.06) 19px 21px, transparent 21px 37px),
     var(--wood);
 }
 .shelf-part::after { left: -17px; }   /* wall on the left of every compartment */
 .case-end { left: calc(100% - 5px); }    /* the bookcase's right wall */
 .spines { display: flex; align-items: flex-end; gap: 3px; height: 248px; transform-style: preserve-3d; }
-.part-label { margin: 36px 0 0; font-size: 14px; font-weight: 700; color: var(--muted); }
+.part-label {
+  position: absolute; top: 292px; left: 50%; margin: 0; padding: 3px 22px; white-space: nowrap;
+  transform: translateX(-50%);
+  font-size: 14px; font-weight: 700; line-height: 18px; letter-spacing: .06em; color: #3a2a12;
+  text-shadow: 0 1px 0 rgba(255,245,210,.55);
+  background: linear-gradient(180deg, #f3dc9a, #c9a24e 45%, #a7802f 55%, #e2c27a);
+  border-radius: 3px; box-shadow: inset 0 0 0 1px rgba(90,60,10,.55), inset 0 1px 0 rgba(255,255,255,.6), 0 2px 3px rgba(0,0,0,.5);
+}
+/* two little screws on each plate */
+.part-label::before, .part-label::after {
+  content: ""; position: absolute; top: 8px; width: 6px; height: 6px; border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #fff4cf, #9b7629 60%, #5c4314);
+  box-shadow: inset 0 0 0 .5px rgba(0,0,0,.4);
+}
+.part-label::before { left: 7px; }
+.part-label::after { right: 7px; }
 .spine {
   position: relative; width: var(--w, 40px); height: 240px; flex: none;
   transition: transform .45s var(--spring); transform-style: preserve-3d;
+  transform-origin: 100% 100%; transform: rotate(var(--lean, 0deg));
 }
+.spines .spine:last-child { --lean: 3deg; }
+.spines .spine:nth-child(4n+2) { --lean: -.4deg; }
 /* top edge of the sleeve, going back into the shelf (lit from above) */
 .spine::before {
   content: ""; position: absolute; left: 0; top: 0; width: 100%; height: calc(var(--depth, 170px) - 14px);
   transform-origin: top; transform: rotateX(-90deg); pointer-events: none;
   background:
-    linear-gradient(180deg, rgba(255,255,255,.35), rgba(255,255,255,.08) 12%, transparent 40%, rgba(0,0,0,.6)),
-    linear-gradient(90deg, rgba(0,0,0,.35), transparent 25%, transparent 75%, rgba(0,0,0,.35)),
+    linear-gradient(180deg, rgba(255,255,255,.4) 0 2px, rgba(255,255,255,.1) 2px 10%, transparent 40%, rgba(0,0,0,.65)),
+    linear-gradient(90deg, rgba(0,0,0,.4), transparent 18%, transparent 38%, rgba(0,0,0,.55) 44%, #0b0c0f 46% 54%, rgba(0,0,0,.45) 56%, transparent 62%, transparent 82%, rgba(0,0,0,.4)),
     var(--c1);
 }
 .spine-btn {
@@ -501,8 +524,13 @@ html:not(.js) .dd { width: auto; height: auto; }
 }
 /* shrink-wrap shine and a crease down the spine */
 .spine-btn::before {
-  content: ""; position: absolute; inset: 0; pointer-events: none;
-  background: linear-gradient(172deg, transparent 12%, rgba(255,255,255,.2) 19%, transparent 27%, transparent 64%, rgba(255,255,255,.1) 70%, transparent 76%);
+  content: ""; position: absolute; inset: 0; pointer-events: none; z-index: 0;
+  background:
+    linear-gradient(172deg, transparent 12%, rgba(255,255,255,.2) 19%, transparent 27%, transparent 64%, rgba(255,255,255,.1) 70%, transparent 76%),
+    linear-gradient(180deg, rgba(255,255,255,.35) 0 1px, transparent 1px 4px, transparent calc(100% - 5px), rgba(255,255,255,.18) calc(100% - 3px), rgba(0,0,0,.35)),
+    radial-gradient(ellipse 60% 10px at 50% 0, rgba(255,255,255,.16), transparent),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .5 -.18'/%3E%3C/filter%3E%3Crect width='120' height='120' filter='url(%23n)'/%3E%3C/svg%3E");
+  opacity: .95;
 }
 .spine-btn::after {
   content: ""; position: absolute; top: 8px; bottom: 8px; left: calc(50% - .5px); width: 1px; pointer-events: none;
