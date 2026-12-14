@@ -385,15 +385,21 @@ public class WebApp {
 
     private void handleStatic(HttpExchange ex) throws IOException {
         String name = ex.getRequestURI().getPath().substring("/static/".length());
-        if (name.equals("shop.css")) {
-            sendResource(ex, name, "text/css; charset=utf-8");
-        } else if (name.equals("shop.js")) {
-            sendResource(ex, name, "application/javascript; charset=utf-8");
-        } else {
-            ex.sendResponseHeaders(404, -1);
-            ex.close();
+        switch (name) {
+            case "shop.css":
+                sendResource(ex, name, "text/css; charset=utf-8");
+                break;
+            case "shop.js":
+            case "vinyl3d.js":
+            case "three-bundle.js": // three.js 3D library (MIT licence), bundled so no internet is needed
+                sendResource(ex, name, "application/javascript; charset=utf-8");
+                break;
+            default:
+                ex.sendResponseHeaders(404, -1);
+                ex.close();
         }
     }
+
 
     // ======================================================== page sections
 
@@ -647,6 +653,7 @@ public class WebApp {
           .append("<link rel='stylesheet' href='/static/shop.css'>")
           .append("<script>document.documentElement.classList.add('js')</script>")
           .append("<script src='/static/shop.js' defer></script>")
+          .append("<script type='module' src='/static/vinyl3d.js'></script>")
           .append("</head><body>")
           .append("<div class='room' aria-hidden='true'><div class='blobs'><span></span><span></span><span></span></div></div>")
           .append("<canvas class='grade-field' aria-hidden='true'></canvas>")

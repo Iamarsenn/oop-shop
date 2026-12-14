@@ -28,7 +28,7 @@ Without IntelliJ, from the project folder:
 
 ```bash
 mkdir -p out && javac -d out $(find src -name '*.java')
-cp src/com/shop/web/shop.css src/com/shop/web/shop.js src/com/shop/web/preview.png out/com/shop/web/
+cp src/com/shop/web/*.css src/com/shop/web/*.js src/com/shop/web/*.png out/com/shop/web/
 java -cp out com.shop.web.WebApp      # or com.shop.Main, or com.shop.CartTests
 ```
 
@@ -62,7 +62,7 @@ are lost when it restarts, and every visitor shares one cart.
 | `com.shop.service` | `Catalog`, `ShoppingCart`, `CouponService`, `ReceiptService` | Shop logic |
 | `com.shop.exception` | `OutOfStockException`, `ItemNotFoundException` | Custom errors |
 | `com.shop.util` | `InputHelper` | Safe keyboard input |
-| `com.shop.web` | `WebApp`, `shop.css`, `shop.js` | Web server, pages and animations |
+| `com.shop.web` | `WebApp`, `shop.css`, `shop.js`, `vinyl3d.js` | Web server, pages, animations and the 3D records (three.js, MIT licence, in `three-bundle.js`) |
 
 ## Documents
 

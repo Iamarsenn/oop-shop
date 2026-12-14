@@ -4,7 +4,7 @@ WORKDIR /app
 COPY src ./src
 RUN mkdir out \
  && javac -d out $(find src -name '*.java') \
- && cp src/com/shop/web/shop.css src/com/shop/web/shop.js src/com/shop/web/preview.png out/com/shop/web/
+ && cp src/com/shop/web/*.css src/com/shop/web/*.js src/com/shop/web/*.png out/com/shop/web/
 
 FROM eclipse-temurin:21-jre
 WORKDIR /app

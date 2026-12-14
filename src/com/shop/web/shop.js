@@ -565,6 +565,31 @@
              info: $('#stage-info', wall), sleeve: $('.deck-sleeve', deck) };
   }
 
+  // ---- 3D records (vinyl3d.js). The 2D record stays underneath as the fallback.
+  const V3 = () => (window.Vinyl3D && window.Vinyl3D.ready ? window.Vinyl3D : null);
+  function use3d(wall) {
+    const v = V3();
+    if (!v || !wall) return null;
+    if (!wall.classList.contains('is-3d')) { wall.classList.add('is-3d'); v.attach($('.deck-wrap', wall)); }
+    return v;
+  }
+  function spineData(spine) {
+    const art = $('.rec-art', spine);
+    const css = getComputedStyle(spine);
+    const pat = Array.from(art.classList).find(c => c.startsWith('art-'));
+    const disc = Array.from(spine.classList).find(c => c.startsWith('disc-'));
+    return {
+      c1: css.getPropertyValue('--c1').trim(), c2: css.getPropertyValue('--c2').trim(), fg: css.getPropertyValue('--fg').trim(),
+      art: pat ? +pat.slice(4) : 0, init: $('.rec-init', art).textContent, no: $('.spine-no', spine).textContent,
+      name: spine.dataset.tip.split(' \u00B7 ')[0], disc: disc ? disc.slice(5) : 'black'
+    };
+  }
+  window.addEventListener('vinyl3d-ready', () => {
+    const wall = grid && $('.wall', grid);
+    const v = use3d(wall);
+    if (v && current) { v.reset(); v.play(spineData(current), {}); }
+  });
+
   function initWall() {
     current = null; loaded = false; paused = false; spinAnim = null; spinRate = 0;
     const wall = grid && $('.wall', grid);
@@ -573,6 +598,7 @@
     const vs = $('.deck-vinyl .v-spin', wall);
     spinAnim = vs.animate([{ transform: 'rotate(0deg)' }, { transform: 'rotate(360deg)' }], { duration: 1800, iterations: Infinity });
     spinAnim.playbackRate = 0;
+    if (V3()) { wall.classList.remove('is-3d'); V3().reset(); }
     const first = $('.spine', wall);
     if (first) select(first);
   }
@@ -633,6 +659,14 @@
       $('.spine-btn', sp).setAttribute('aria-pressed', String(on));
     });
 
+    const v = use3d(wall);
+    if (v) {
+      const oldInfo = $('.rec-detail', P.info);
+      if (oldInfo && loaded && !reduce) oldInfo.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 250, fill: 'forwards' });
+      const ok = await v.play(spineData(spine), { onSwap: () => { if (token === playToken) fill(wall, spine); } });
+      if (ok && token === playToken) loaded = true;
+      return;
+    }
     if (loaded) {
       // 1. lift the arm, slow the record down, slide it back into the sleeve
       clearTimeout(armTimer);
@@ -668,6 +702,7 @@
     paused = !paused;
     wall.classList.toggle('paused-ui', paused);
     $('.pl-pause', wall).setAttribute('aria-label', paused ? 'Play' : 'Pause');
+    if (use3d(wall)) { V3().pause(paused); return; }
     if (paused) { clearTimeout(armTimer); rampSpin(0, 600); move(P.arm, { transform: ARM_REST }, 450); }
     else { rampSpin(1, 700); dropArm(P, playToken, 150); }
   }
