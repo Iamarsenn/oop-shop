@@ -887,7 +887,7 @@ html:not(.js) .fab { display: none; }
   writing-mode: horizontal-tb; transform: none; flex: 1; min-width: 0; max-height: none;
   text-align: left; font-size: 14px; line-height: 1;
 }
-.sv-3 .spine-name { padding: 3px 6px; }
+.sv-3 .spine-name { background: none; color: var(--fg); padding: 0; border-radius: 0; font-weight: 700; letter-spacing: .03em; }
 .spine-stock { min-width: 22px; height: 22px; font-size: 13px; order: 0; }
 .spine-logo { order: 2; }
 .spine-no { order: 3; }
