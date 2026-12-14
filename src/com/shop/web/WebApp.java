@@ -37,7 +37,8 @@ import java.util.Set;
  * Note: one shared cart for all visitors (enough for a single-user demo).
  */
 public class WebApp {
-    private static final int PORT = 8080;
+    /** Port 8080 on your own computer; a hosting service can choose another with the PORT variable. */
+    private static final int PORT = readPort();
     private static final int MAX_RECENT = 5;
 
     /** Sort options: key used in the URL, label shown to the user. */
@@ -110,6 +111,14 @@ public class WebApp {
     private int orderCounter = 1;
     private String lastReceipt = "";
     private String lastCustomer = "";
+
+    private static int readPort() {
+        try {
+            return Integer.parseInt(System.getenv().getOrDefault("PORT", "8080"));
+        } catch (NumberFormatException e) {
+            return 8080;
+        }
+    }
 
     public static void main(String[] args) throws IOException {
         new WebApp().start();

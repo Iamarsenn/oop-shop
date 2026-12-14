@@ -32,6 +32,19 @@ cp src/com/shop/web/shop.css src/com/shop/web/shop.js src/com/shop/web/preview.p
 java -cp out com.shop.web.WebApp      # or com.shop.Main, or com.shop.CartTests
 ```
 
+## Use it as a webpage
+
+**On your phone or another computer on the same Wi-Fi:** start `WebApp` on your computer, then open
+`http://<your computer's IP>:8080` on the other device (on a Mac: System Settings → Wi-Fi → Details → IP address).
+
+**From anywhere, with a link:** deploy this repository to a hosting service that runs Docker, such as
+[Render](https://render.com). Create a **Web Service**, connect this GitHub repository, choose the **Free** plan
+and deploy. Render builds it with the `Dockerfile` and gives you an `onrender.com` link. The app reads the
+`PORT` variable the host sets.
+
+Free hosting sleeps when nobody visits, so the first visit can take about a minute. Saved receipts and the cart
+are lost when it restarts, and every visitor shares one cart.
+
 ## Coupons
 
 | Code | Discount |
