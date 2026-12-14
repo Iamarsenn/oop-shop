@@ -1,0 +1,12 @@
+# build output and runtime files
+out/
+receipts/
+*.class
+
+# IntelliJ personal settings
+.idea/workspace.xml
+.idea/usage.statistics.xml
+.idea/shelf/
+
+# macOS
+.DS_Store
