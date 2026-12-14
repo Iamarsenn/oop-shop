@@ -332,10 +332,15 @@ function init() {
       if (!host) return;
       const r = host.getBoundingClientRect();
       if (e.clientY < r.top - 200 || e.clientY > r.bottom + 200) { tilt.tx = tilt.ty = 0; wake(); return; }
-      tilt.tx = ((e.clientX - r.left) / r.width - 0.5) * 0.12;
-      tilt.ty = ((e.clientY - r.top) / r.height - 0.5) * 0.07;
+      // clamp: a mouse far from the record only tilts it a little, so the vinyl never turns away
+      const clamp = v => Math.max(-0.5, Math.min(0.5, v));
+      tilt.tx = clamp((e.clientX - r.left) / r.width - 0.5) * 0.1;
+      tilt.ty = clamp((e.clientY - r.top) / r.height - 0.5) * 0.06;
       wake();
     }, { passive: true });
+    // mouse leaves the window: settle back to straight
+    document.addEventListener('pointerout', e => { if (!e.relatedTarget) { tilt.tx = tilt.ty = 0; wake(); } });
+    addEventListener('blur', () => { tilt.tx = tilt.ty = 0; wake(); });
   }
 
   // ------------------------------------------------------------ public API (used by shop.js)
