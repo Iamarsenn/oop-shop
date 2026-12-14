@@ -859,3 +859,39 @@ html:not(.js) .fab { display: none; }
 }
 
 @keyframes word-fade { from { opacity: 0; transform: translateY(10px); } }
+
+/* ---- records lie flat in piles, so every name reads left to right ---- */
+.spines { flex-direction: column; justify-content: flex-end; align-items: center; gap: 3px; }
+.spine { width: 284px; height: 30px; --lean: 0deg; transform-origin: 50% 100%; }
+.spines .spine:last-child, .spines .spine:nth-child(4n+2) { --lean: 0deg; }
+.spines .spine:nth-child(3n+2) { margin-left: 8px; }      /* a pile is never perfectly straight */
+.spines .spine:nth-child(3n) { margin-right: 6px; }
+.spine::before { height: 120px; }
+.spine-btn {
+  flex-direction: row; align-items: center; gap: 8px; padding: 0 10px 0 6px;
+  background:
+    linear-gradient(180deg, rgba(255,255,255,.32), rgba(255,255,255,.07) 16%, transparent 38%, rgba(0,0,0,.06) 68%, rgba(0,0,0,.36) 100%),
+    repeating-linear-gradient(90deg, rgba(255,255,255,.035) 0 1px, transparent 1px 3px),
+    linear-gradient(90deg, var(--c2) 0 6px, rgba(255,255,255,.6) 6px 7px, var(--c1) 7px calc(100% - 8px),
+                    rgba(255,255,255,.6) calc(100% - 8px) calc(100% - 7px), var(--c2) calc(100% - 7px));
+}
+.sv-3 .spine-btn {
+  background:
+    linear-gradient(180deg, rgba(255,255,255,.32), rgba(255,255,255,.07) 16%, transparent 38%, rgba(0,0,0,.06) 68%, rgba(0,0,0,.36) 100%),
+    repeating-linear-gradient(45deg, rgba(255,255,255,.06) 0 3px, transparent 3px 7px),
+    linear-gradient(90deg, var(--c2) 0 6px, rgba(255,255,255,.6) 6px 7px, var(--c1) 7px calc(100% - 8px),
+                    rgba(255,255,255,.6) calc(100% - 8px) calc(100% - 7px), var(--c2) calc(100% - 7px));
+}
+.spine-btn::after { top: calc(50% - .5px); bottom: auto; left: 8px; right: 8px; width: auto; height: 1px; }
+.spine-name {
+  writing-mode: horizontal-tb; transform: none; flex: 1; min-width: 0; max-height: none;
+  text-align: left; font-size: 14px; line-height: 1;
+}
+.sv-3 .spine-name { padding: 3px 6px; }
+.spine-stock { min-width: 22px; height: 22px; font-size: 13px; order: 0; }
+.spine-logo { order: 2; }
+.spine-no { order: 3; }
+.spine-peek { display: none; }
+@media (hover: hover) { .spine:hover { transform: translateZ(18px); } }
+.spine:focus-within { transform: translateZ(18px); }
+.spine.current { transform: translateZ(34px); }
