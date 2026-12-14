@@ -514,6 +514,7 @@ public class WebApp {
               .append("</p></div>");
             part++;
         }
+        sb.append("<i class='case-end' aria-hidden='true'></i>"); // right wall of the bookcase
         return sb.append("</div></div></div>").toString();
     }
 

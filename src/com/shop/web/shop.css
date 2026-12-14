@@ -420,27 +420,73 @@ html:not(.js) .dd { width: auto; height: auto; }
 .paused-ui .pl-pause .i-play { display: block; }
 .paused-ui .pl-pause .i-pause { display: none; }
 
-/* the shelf of vinyl spines, in three sections */
-.shelf-scroll { overflow-x: auto; overflow-y: hidden; padding: 84px 4px 40px; margin: 0 -4px; scrollbar-width: thin; }
+/* the shelf of vinyl spines: a real 3D wooden bookcase, three compartments.
+   Built with CSS 3D (perspective + preserve-3d), so clicking, sorting and search work as before. */
+.shelf-scroll {
+  overflow-x: auto; overflow-y: hidden; padding: 84px 4px 40px; margin: 0 -4px; scrollbar-width: thin;
+  perspective: 1300px; perspective-origin: 50% -60px;   /* eye a little above the shelf: we see the tops */
+}
 .shelf {
+  --depth: 170px; --lip: 22px;
+  --wood: #6b4a3a; --wood-hi: #9a7260; --wood-lo: #3b261d;
   position: relative; display: flex; gap: 34px; align-items: flex-start; justify-content: center;
   width: max-content; min-width: 100%; padding: 0 22px;
+  transform-style: preserve-3d; transform: rotateX(4deg); transform-origin: 50% 248px;
 }
-/* the glass plank */
+/* the plank the records stand on: top surface going back, and its thick front edge */
+.shelf::before, .shelf::after { content: ""; position: absolute; left: 0; right: 0; top: 248px; pointer-events: none; }
+.shelf::before {
+  height: calc(var(--depth) + var(--lip)); transform-origin: top;
+  transform: translateZ(var(--lip)) rotateX(-90deg);
+  background:
+    linear-gradient(180deg, rgba(255,255,255,.16), transparent 18%, rgba(0,0,0,.45) 100%),
+    repeating-linear-gradient(90deg, rgba(0,0,0,.08) 0 2px, transparent 2px 9px, rgba(255,255,255,.04) 9px 10px, transparent 10px 23px),
+    var(--wood);
+}
 .shelf::after {
-  content: ""; position: absolute; left: 0; right: 0; top: 248px; height: 14px; border-radius: 4px; z-index: 2;
-  background: linear-gradient(180deg, rgba(255,255,255,.55), rgba(255,255,255,.12) 60%, rgba(255,255,255,.05));
-  box-shadow: 0 14px 30px rgba(0,0,0,.45), 0 0 30px rgba(157,180,214,.2), inset 0 1px 0 rgba(255,255,255,.8);
+  height: 22px; transform: translateZ(var(--lip)); border-radius: 1px;
+  background:
+    linear-gradient(180deg, var(--wood-hi) 0 1px, rgba(255,255,255,.1) 1px 3px, transparent 40%, rgba(0,0,0,.35)),
+    repeating-linear-gradient(90deg, rgba(0,0,0,.07) 0 1px, transparent 1px 7px, rgba(255,255,255,.03) 7px 8px, transparent 8px 19px),
+    var(--wood);
+  box-shadow: 0 18px 30px rgba(0,0,0,.5);
 }
-.shelf-part { display: flex; flex-direction: column; align-items: center; }
-.spines {
-  display: flex; align-items: flex-end; gap: 3px; height: 248px;
-  -webkit-box-reflect: below 16px linear-gradient(transparent 72%, rgba(255,255,255,.1));
+.shelf-part { position: relative; display: flex; flex-direction: column; align-items: center; transform-style: preserve-3d; }
+/* back panel of each compartment, with a soft shadow where the records stand */
+.shelf-part::before {
+  content: ""; position: absolute; left: -17px; right: -17px; top: -26px; height: 274px; pointer-events: none;
+  transform: translateZ(calc(var(--depth) * -1));
+  background:
+    radial-gradient(120% 60% at 50% 100%, rgba(0,0,0,.55), transparent 70%),
+    linear-gradient(180deg, rgba(0,0,0,.5), rgba(0,0,0,.15) 30%, rgba(0,0,0,.35)),
+    repeating-linear-gradient(90deg, rgba(0,0,0,.06) 0 1px, transparent 1px 11px),
+    var(--wood-lo);
 }
+/* side walls: one divider at the right of every compartment, and the outer wall on the left */
+.shelf-part::after, .case-end {
+  content: ""; position: absolute; top: -26px; height: 296px; width: calc(var(--depth) + var(--lip)); pointer-events: none;
+  transform-origin: left; transform: translateZ(var(--lip)) rotateY(90deg);
+  background:
+    linear-gradient(90deg, var(--wood-hi) 0 2px, rgba(255,255,255,.08) 2px 10px, transparent 30%, rgba(0,0,0,.55)),
+    repeating-linear-gradient(0deg, rgba(0,0,0,.07) 0 1px, transparent 1px 8px, rgba(255,255,255,.03) 8px 9px, transparent 9px 21px),
+    var(--wood);
+}
+.shelf-part::after { left: -17px; }   /* wall on the left of every compartment */
+.case-end { left: calc(100% - 5px); }    /* the bookcase's right wall */
+.spines { display: flex; align-items: flex-end; gap: 3px; height: 248px; transform-style: preserve-3d; }
 .part-label { margin: 36px 0 0; font-size: 14px; font-weight: 700; color: var(--muted); }
 .spine {
   position: relative; width: var(--w, 40px); height: 240px; flex: none;
-  transition: transform .45s var(--spring); will-change: transform;
+  transition: transform .45s var(--spring); transform-style: preserve-3d;
+}
+/* top edge of the sleeve, going back into the shelf (lit from above) */
+.spine::before {
+  content: ""; position: absolute; left: 0; top: 0; width: 100%; height: calc(var(--depth, 170px) - 14px);
+  transform-origin: top; transform: rotateX(-90deg); pointer-events: none;
+  background:
+    linear-gradient(180deg, rgba(255,255,255,.35), rgba(255,255,255,.08) 12%, transparent 40%, rgba(0,0,0,.6)),
+    linear-gradient(90deg, rgba(0,0,0,.35), transparent 25%, transparent 75%, rgba(0,0,0,.35)),
+    var(--c1);
 }
 .spine-btn {
   position: relative; width: 100%; height: 100%; border: 0; padding: 12px 0 10px; border-radius: 2px 2px 1px 1px;
@@ -497,9 +543,9 @@ html:not(.js) .dd { width: auto; height: auto; }
   white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-height: 152px;
 }
 /* pull a record off the shelf */
-@media (hover: hover) { .spine:hover { transform: translateY(-14px); } }
-.spine:focus-within { transform: translateY(-14px); }
-.spine.current { transform: translateY(-30px); }
+@media (hover: hover) { .spine:hover { transform: translateY(-12px) translateZ(16px); } }
+.spine:focus-within { transform: translateY(-12px) translateZ(16px); }
+.spine.current { transform: translateY(-32px) translateZ(30px); }
 .spine.current .spine-btn { box-shadow: inset 0 0 0 2px rgba(255,255,255,.7), 0 0 24px rgba(243,193,204,.55), 0 10px 20px rgba(0,0,0,.5); }
 /* name tooltip, like a little tag above the spine */
 .spine::after {
@@ -526,7 +572,8 @@ html:not(.js) .dd { width: auto; height: auto; }
 
 /* without JavaScript: a plain list with the details showing */
 html:not(.js) .stage { display: none; }
-html:not(.js) .shelf::after { display: none; }
+html:not(.js) .shelf::after, html:not(.js) .shelf::before, html:not(.js) .shelf-part::before, html:not(.js) .shelf-part::after, html:not(.js) .spine::before, html:not(.js) .case-end { display: none; }
+html:not(.js) .shelf { transform: none; }
 html:not(.js) .shelf, html:not(.js) .spines { display: block; height: auto; width: auto; -webkit-box-reflect: none; }
 html:not(.js) .spine { width: auto; height: auto; margin-bottom: 16px; }
 html:not(.js) .spine-btn { display: none; }
